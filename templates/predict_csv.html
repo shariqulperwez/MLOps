@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Titanic Prediction</title>
+</head>
+<body>
+
+    <h2>Upload CSV File</h2>
+
+    <form action="http://127.0.0.1:5000/predict_csv"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <input
+            type="file"
+            name="file"
+            accept=".csv"
+            required>
+
+        <br><br>
+
+        <button type="submit">
+            Predict
+        </button>
+
+    </form>
+
+</body>
+</html>
