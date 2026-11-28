@@ -2,18 +2,11 @@
 # app.py
 # Flask API for Titanic CSV Prediction
 # ==========================================
-
-
-app = Flask(__name__)
-
-@app.route("/")
-def home():
-    return "ML API Running"
-
+from flask import Flask, request, jsonify, send_file
 import pandas as pd
 import joblib
 import os
-from flask import Flask, request, jsonify, send_file
+
 
 app = Flask(__name__)
 
@@ -73,12 +66,9 @@ def predict_csv():
 
     return send_file(
         output_file,
-        as_attachment=True,
-        download_name="predictions.csv",
-        mimetype="text/csv"
+        as_attachment=True
     )
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8080))
-    app.run(host="0.0.0.0", port=port)
+    app.run(debug=True)
